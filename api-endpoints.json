@@ -1,0 +1,697 @@
+{
+  "authentication": {
+    "endpoints": [
+      {
+        "function": "login",
+        "endpoint": "/auth/login",
+        "method": "POST",
+        "description": "User login with email and password",
+        "request": {
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "user": "User",
+          "token": "string",
+          "refreshToken": "string"
+        }
+      },
+      {
+        "function": "register",
+        "endpoint": "/auth/register",
+        "method": "POST",
+        "description": "User registration",
+        "request": {
+          "name": "string",
+          "email": "string",
+          "password": "string",
+          "acceptTerms": "boolean"
+        },
+        "response": {
+          "user": "User",
+          "token": "string",
+          "refreshToken": "string"
+        }
+      },
+      {
+        "function": "googleLogin",
+        "endpoint": "/auth/google",
+        "method": "POST",
+        "description": "Google OAuth login",
+        "request": {
+          "token": "string"
+        },
+        "response": {
+          "user": "User",
+          "token": "string",
+          "refreshToken": "string"
+        }
+      },
+      {
+        "function": "logout",
+        "endpoint": "/auth/logout",
+        "method": "POST",
+        "description": "User logout",
+        "request": {},
+        "response": {
+          "message": "string"
+        }
+      },
+      {
+        "function": "refreshToken",
+        "endpoint": "/auth/refresh",
+        "method": "POST",
+        "description": "Refresh access token",
+        "request": {
+          "refreshToken": "string"
+        },
+        "response": {
+          "user": "User",
+          "token": "string",
+          "refreshToken": "string"
+        }
+      },
+      {
+        "function": "getProfile",
+        "endpoint": "/auth/profile",
+        "method": "GET",
+        "description": "Get user profile",
+        "request": {},
+        "response": "User"
+      },
+      {
+        "function": "updateProfile",
+        "endpoint": "/auth/profile",
+        "method": "PUT",
+        "description": "Update user profile",
+        "request": "Partial<User>",
+        "response": "User"
+      }
+    ]
+  },
+  "pcb_fabrication": {
+    "endpoints": [
+      {
+        "function": "getPcbQuote",
+        "endpoint": "/services/pcb/quote",
+        "method": "POST",
+        "description": "Get PCB fabrication quote",
+        "request": "PcbQuoteRequest",
+        "response": "PriceBreakdown"
+      },
+      {
+        "function": "getPcbLeadTimes",
+        "endpoint": "/meta/lead-times",
+        "method": "GET",
+        "description": "Get available lead times for PCB",
+        "query": "service=pcb",
+        "response": "LeadTime[]"
+      },
+      {
+        "function": "getPcbMaterials",
+        "endpoint": "/meta/materials",
+        "method": "GET",
+        "description": "Get available PCB materials",
+        "query": "service=pcb",
+        "response": "string[]"
+      },
+      {
+        "function": "getPcbFinishes",
+        "endpoint": "/meta/finishes",
+        "method": "GET",
+        "description": "Get available surface finishes",
+        "query": "service=pcb",
+        "response": "string[]"
+      },
+      {
+        "function": "uploadPcbFiles",
+        "endpoint": "/services/pcb/upload",
+        "method": "POST",
+        "description": "Upload PCB design files",
+        "request": "FormData",
+        "response": {
+          "fileIds": "string[]"
+        }
+      }
+    ]
+  },
+  "flex_pcb": {
+    "endpoints": [
+      {
+        "function": "getFlexQuote",
+        "endpoint": "/services/flex/quote",
+        "method": "POST",
+        "description": "Get flex PCB quote",
+        "request": "FlexQuoteRequest",
+        "response": "PriceBreakdown"
+      },
+      {
+        "function": "getFlexLeadTimes",
+        "endpoint": "/meta/lead-times",
+        "method": "GET",
+        "description": "Get available lead times for flex PCB",
+        "query": "service=flex",
+        "response": "LeadTime[]"
+      },
+      {
+        "function": "getStiffenerTypes",
+        "endpoint": "/meta/stiffener-types",
+        "method": "GET",
+        "description": "Get available stiffener types",
+        "response": "string[]"
+      }
+    ]
+  },
+  "power_stencils": {
+    "endpoints": [
+      {
+        "function": "getStencilQuote",
+        "endpoint": "/services/stencil/quote",
+        "method": "POST",
+        "description": "Get power stencil quote",
+        "request": "StencilQuoteRequest",
+        "response": "PriceBreakdown"
+      },
+      {
+        "function": "getStencilLeadTimes",
+        "endpoint": "/meta/lead-times",
+        "method": "GET",
+        "description": "Get available lead times for stencils",
+        "query": "service=stencil",
+        "response": "LeadTime[]"
+      }
+    ]
+  },
+  "component_sourcing": {
+    "endpoints": [
+      {
+        "function": "uploadBom",
+        "endpoint": "/services/sourcing/upload-bom",
+        "method": "POST",
+        "description": "Upload BOM file for component sourcing",
+        "request": "FormData",
+        "response": {
+          "columns": "string[]",
+          "preview": "any[][]"
+        }
+      },
+      {
+        "function": "mapBomColumns",
+        "endpoint": "/services/sourcing/map-columns",
+        "method": "POST",
+        "description": "Map BOM columns to standard fields",
+        "request": {
+          "fileId": "string",
+          "mapping": "Record<string, string>"
+        },
+        "response": "BomItem[]"
+      },
+      {
+        "function": "getSourcingQuote",
+        "endpoint": "/services/sourcing/quote",
+        "method": "POST",
+        "description": "Get component sourcing quote",
+        "request": "SourcingRequest",
+        "response": "SourcingResult[]"
+      },
+      {
+        "function": "exportBom",
+        "endpoint": "/services/sourcing/export/{bomId}",
+        "method": "GET",
+        "description": "Export BOM with pricing",
+        "response": "Blob"
+      }
+    ]
+  },
+  "pcb_layout": {
+    "endpoints": [
+      {
+        "function": "submitLayoutIntake",
+        "endpoint": "/services/layout/intake",
+        "method": "POST",
+        "description": "Submit PCB layout service request",
+        "request": "LayoutRequest",
+        "response": {
+          "jobId": "string",
+          "estimatedCost": "number"
+        }
+      },
+      {
+        "function": "getLayoutDeliverables",
+        "endpoint": "/meta/layout-deliverables",
+        "method": "GET",
+        "description": "Get available layout deliverables",
+        "response": "string[]"
+      },
+      {
+        "function": "getCadOptions",
+        "endpoint": "/meta/cad-options",
+        "method": "GET",
+        "description": "Get available CAD software options",
+        "response": "string[]"
+      }
+    ]
+  },
+  "cart": {
+    "endpoints": [
+      {
+        "function": "getCart",
+        "endpoint": "/cart",
+        "method": "GET",
+        "description": "Get user's cart items",
+        "response": "CartItem[]"
+      },
+      {
+        "function": "addToCart",
+        "endpoint": "/cart/items",
+        "method": "POST",
+        "description": "Add item to cart",
+        "request": "Omit<CartItem, 'id' | 'createdAt'>",
+        "response": "CartItem"
+      },
+      {
+        "function": "updateCartItem",
+        "endpoint": "/cart/items/{id}",
+        "method": "PUT",
+        "description": "Update cart item",
+        "request": "Partial<CartItem>",
+        "response": "CartItem"
+      },
+      {
+        "function": "removeFromCart",
+        "endpoint": "/cart/items/{id}",
+        "method": "DELETE",
+        "description": "Remove item from cart",
+        "response": {
+          "message": "string"
+        }
+      },
+      {
+        "function": "clearCart",
+        "endpoint": "/cart",
+        "method": "DELETE",
+        "description": "Clear all cart items",
+        "response": {
+          "message": "string"
+        }
+      }
+    ]
+  },
+  "orders": {
+    "endpoints": [
+      {
+        "function": "createOrder",
+        "endpoint": "/orders",
+        "method": "POST",
+        "description": "Create new order from cart",
+        "request": {
+          "shippingAddressId": "string",
+          "billingAddressId": "string",
+          "paymentMethodId": "string"
+        },
+        "response": "Order"
+      },
+      {
+        "function": "getOrders",
+        "endpoint": "/orders",
+        "method": "GET",
+        "description": "Get user's orders",
+        "query": "status?, page?, limit?",
+        "response": {
+          "orders": "Order[]",
+          "total": "number",
+          "page": "number",
+          "totalPages": "number"
+        }
+      },
+      {
+        "function": "getOrder",
+        "endpoint": "/orders/{id}",
+        "method": "GET",
+        "description": "Get specific order details",
+        "response": "Order"
+      },
+      {
+        "function": "cancelOrder",
+        "endpoint": "/orders/{id}/cancel",
+        "method": "POST",
+        "description": "Cancel an order",
+        "response": "Order"
+      },
+      {
+        "function": "trackOrder",
+        "endpoint": "/orders/{id}/tracking",
+        "method": "GET",
+        "description": "Get order tracking information",
+        "response": {
+          "status": "string",
+          "trackingNumber": "string",
+          "carrier": "string",
+          "updates": "TrackingUpdate[]"
+        }
+      }
+    ]
+  },
+  "addresses": {
+    "endpoints": [
+      {
+        "function": "getAddresses",
+        "endpoint": "/addresses",
+        "method": "GET",
+        "description": "Get user's addresses",
+        "response": "Address[]"
+      },
+      {
+        "function": "createAddress",
+        "endpoint": "/addresses",
+        "method": "POST",
+        "description": "Create new address",
+        "request": "Omit<Address, 'id'>",
+        "response": "Address"
+      },
+      {
+        "function": "updateAddress",
+        "endpoint": "/addresses/{id}",
+        "method": "PUT",
+        "description": "Update address",
+        "request": "Partial<Address>",
+        "response": "Address"
+      },
+      {
+        "function": "deleteAddress",
+        "endpoint": "/addresses/{id}",
+        "method": "DELETE",
+        "description": "Delete address",
+        "response": {
+          "message": "string"
+        }
+      },
+      {
+        "function": "setDefaultAddress",
+        "endpoint": "/addresses/{id}/default",
+        "method": "POST",
+        "description": "Set address as default",
+        "response": "Address"
+      }
+    ]
+  },
+  "payments": {
+    "endpoints": [
+      {
+        "function": "createPaymentIntent",
+        "endpoint": "/payments/intent",
+        "method": "POST",
+        "description": "Create payment intent for order",
+        "request": {
+          "orderId": "string",
+          "paymentMethod": "string"
+        },
+        "response": {
+          "clientSecret": "string",
+          "paymentIntentId": "string"
+        }
+      },
+      {
+        "function": "confirmPayment",
+        "endpoint": "/payments/confirm",
+        "method": "POST",
+        "description": "Confirm payment completion",
+        "request": {
+          "paymentIntentId": "string",
+          "orderId": "string"
+        },
+        "response": {
+          "status": "string",
+          "transactionId": "string"
+        }
+      },
+      {
+        "function": "getPaymentMethods",
+        "endpoint": "/payments/methods",
+        "method": "GET",
+        "description": "Get user's saved payment methods",
+        "response": "PaymentMethod[]"
+      },
+      {
+        "function": "addPaymentMethod",
+        "endpoint": "/payments/methods",
+        "method": "POST",
+        "description": "Add new payment method",
+        "request": {
+          "type": "string",
+          "details": "object"
+        },
+        "response": "PaymentMethod"
+      },
+      {
+        "function": "deletePaymentMethod",
+        "endpoint": "/payments/methods/{id}",
+        "method": "DELETE",
+        "description": "Delete payment method",
+        "response": {
+          "message": "string"
+        }
+      }
+    ]
+  },
+  "transactions": {
+    "endpoints": [
+      {
+        "function": "getTransactions",
+        "endpoint": "/transactions",
+        "method": "GET",
+        "description": "Get user's transaction history",
+        "query": "status?, page?, limit?",
+        "response": {
+          "transactions": "Transaction[]",
+          "total": "number",
+          "page": "number",
+          "totalPages": "number"
+        }
+      },
+      {
+        "function": "getTransaction",
+        "endpoint": "/transactions/{id}",
+        "method": "GET",
+        "description": "Get specific transaction details",
+        "response": "Transaction"
+      },
+      {
+        "function": "downloadInvoice",
+        "endpoint": "/transactions/{id}/invoice",
+        "method": "GET",
+        "description": "Download transaction invoice",
+        "response": "Blob"
+      },
+      {
+        "function": "downloadReceipt",
+        "endpoint": "/transactions/{id}/receipt",
+        "method": "GET",
+        "description": "Download transaction receipt",
+        "response": "Blob"
+      }
+    ]
+  },
+  "search": {
+    "endpoints": [
+      {
+        "function": "search",
+        "endpoint": "/search",
+        "method": "GET",
+        "description": "Search across services and content",
+        "query": "q=string",
+        "response": "SearchResult[]"
+      },
+      {
+        "function": "getRecentSearches",
+        "endpoint": "/search/recent",
+        "method": "GET",
+        "description": "Get user's recent searches",
+        "response": "string[]"
+      },
+      {
+        "function": "addRecentSearch",
+        "endpoint": "/search/recent",
+        "method": "POST",
+        "description": "Add search to recent searches",
+        "request": {
+          "query": "string"
+        },
+        "response": {
+          "message": "string"
+        }
+      }
+    ]
+  },
+  "file_management": {
+    "endpoints": [
+      {
+        "function": "uploadFile",
+        "endpoint": "/files/upload",
+        "method": "POST",
+        "description": "Upload file to server",
+        "request": "FormData",
+        "response": {
+          "fileId": "string",
+          "filename": "string",
+          "size": "number",
+          "url": "string"
+        }
+      },
+      {
+        "function": "getFile",
+        "endpoint": "/files/{id}",
+        "method": "GET",
+        "description": "Get file by ID",
+        "response": "Blob"
+      },
+      {
+        "function": "deleteFile",
+        "endpoint": "/files/{id}",
+        "method": "DELETE",
+        "description": "Delete file",
+        "response": {
+          "message": "string"
+        }
+      }
+    ]
+  },
+  "notifications": {
+    "endpoints": [
+      {
+        "function": "getNotifications",
+        "endpoint": "/notifications",
+        "method": "GET",
+        "description": "Get user notifications",
+        "query": "read?, page?, limit?",
+        "response": {
+          "notifications": "Notification[]",
+          "unreadCount": "number"
+        }
+      },
+      {
+        "function": "markAsRead",
+        "endpoint": "/notifications/{id}/read",
+        "method": "POST",
+        "description": "Mark notification as read",
+        "response": {
+          "message": "string"
+        }
+      },
+      {
+        "function": "markAllAsRead",
+        "endpoint": "/notifications/read-all",
+        "method": "POST",
+        "description": "Mark all notifications as read",
+        "response": {
+          "message": "string"
+        }
+      }
+    ]
+  },
+  "admin": {
+    "endpoints": [
+      {
+        "function": "getDashboardStats",
+        "endpoint": "/admin/dashboard",
+        "method": "GET",
+        "description": "Get admin dashboard statistics",
+        "response": {
+          "totalOrders": "number",
+          "totalRevenue": "number",
+          "activeUsers": "number",
+          "pendingOrders": "number"
+        }
+      },
+      {
+        "function": "getAllOrders",
+        "endpoint": "/admin/orders",
+        "method": "GET",
+        "description": "Get all orders (admin)",
+        "query": "status?, page?, limit?, userId?",
+        "response": {
+          "orders": "Order[]",
+          "total": "number"
+        }
+      },
+      {
+        "function": "updateOrderStatus",
+        "endpoint": "/admin/orders/{id}/status",
+        "method": "PUT",
+        "description": "Update order status",
+        "request": {
+          "status": "string",
+          "notes": "string?"
+        },
+        "response": "Order"
+      }
+    ]
+  },
+  "backend_api_keys": {
+    "google_services": {
+      "GOOGLE_CLIENT_ID": "Google OAuth client ID for authentication",
+      "GOOGLE_CLIENT_SECRET": "Google OAuth client secret",
+      "GOOGLE_MAPS_API_KEY": "Google Maps API key for address selection",
+      "GOOGLE_PLACES_API_KEY": "Google Places API key for address autocomplete"
+    },
+    "single_sign_on": {
+      "GOOGLE_SSO_CLIENT_ID": "Google SSO client ID",
+      "GOOGLE_SSO_CLIENT_SECRET": "Google SSO client secret",
+      "MICROSOFT_SSO_CLIENT_ID": "Microsoft Azure AD client ID (if needed)",
+      "MICROSOFT_SSO_CLIENT_SECRET": "Microsoft Azure AD client secret (if needed)",
+      "JWT_SECRET": "JWT token signing secret",
+      "JWT_REFRESH_SECRET": "JWT refresh token secret",
+      "SESSION_SECRET": "Session encryption secret"
+    },
+    "payment_gateways": {
+      "stripe": {
+        "STRIPE_PUBLISHABLE_KEY": "Stripe publishable key for frontend",
+        "STRIPE_SECRET_KEY": "Stripe secret key for backend",
+        "STRIPE_WEBHOOK_SECRET": "Stripe webhook endpoint secret"
+      },
+      "razorpay": {
+        "RAZORPAY_KEY_ID": "Razorpay key ID for Indian payments",
+        "RAZORPAY_KEY_SECRET": "Razorpay secret key",
+        "RAZORPAY_WEBHOOK_SECRET": "Razorpay webhook secret"
+      },
+      "paypal": {
+        "PAYPAL_CLIENT_ID": "PayPal client ID",
+        "PAYPAL_CLIENT_SECRET": "PayPal client secret",
+        "PAYPAL_WEBHOOK_ID": "PayPal webhook ID"
+      }
+    },
+    "email_services": {
+      "SENDGRID_API_KEY": "SendGrid API key for transactional emails",
+      "SMTP_HOST": "SMTP server host",
+      "SMTP_PORT": "SMTP server port",
+      "SMTP_USER": "SMTP username",
+      "SMTP_PASS": "SMTP password"
+    },
+    "file_storage": {
+      "AWS_ACCESS_KEY_ID": "AWS S3 access key",
+      "AWS_SECRET_ACCESS_KEY": "AWS S3 secret key",
+      "AWS_BUCKET_NAME": "S3 bucket name for file storage",
+      "AWS_REGION": "AWS region",
+      "CLOUDINARY_CLOUD_NAME": "Cloudinary cloud name (alternative)",
+      "CLOUDINARY_API_KEY": "Cloudinary API key",
+      "CLOUDINARY_API_SECRET": "Cloudinary API secret"
+    },
+    "database": {
+      "DATABASE_URL": "Primary database connection string",
+      "REDIS_URL": "Redis connection string for caching",
+      "MONGODB_URI": "MongoDB connection string (if used)"
+    },
+    "external_apis": {
+      "OCTOPART_API_KEY": "Octopart API for component data",
+      "DIGIKEY_CLIENT_ID": "Digi-Key API client ID",
+      "DIGIKEY_CLIENT_SECRET": "Digi-Key API client secret",
+      "MOUSER_API_KEY": "Mouser Electronics API key"
+    },
+    "security": {
+      "ENCRYPTION_KEY": "Data encryption key",
+      "RATE_LIMIT_SECRET": "Rate limiting secret",
+      "CORS_ORIGIN": "Allowed CORS origins",
+      "API_VERSION": "API version identifier"
+    }
+  }
+}
