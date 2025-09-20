@@ -6,10 +6,10 @@ export const pcbFabricationSchema = z.object({
   requireAssembly: z.boolean().default(false),
 
   // Panelization basics
-  dispatchUnit: z.enum(['single', 'panel'], { required_error: 'Please select dispatch unit' }),
+  dispatchUnit: z.enum(['single', 'panel'], { message: 'Please select dispatch unit' }),
   panelBy: z.enum(['customer', 'pcbPower']).optional(),
   differentDesignsPerPanel: z.number().int().min(1).optional(),
-  orderQuantityUnit: z.enum(['pcb', 'panel'], { required_error: 'Please select quantity unit' }),
+  orderQuantityUnit: z.enum(['pcb', 'panel'], { message: 'Please select quantity unit' }),
 
   // Board & quantity
   boardSizeXmm: z.number().min(5, 'Width must be at least 5mm').max(420, 'Width cannot exceed 420mm'),
@@ -23,26 +23,38 @@ export const pcbFabricationSchema = z.object({
   // Panel geometry
   panelDimXmm: z.number().min(50).max(430).optional(),
   panelDimYmm: z.number().min(50).max(585).optional(),
-  distanceBetweenPcbs: z.enum([0, 2, 5, 10]).optional(),
-  panelBorder: z.enum([5, 7, 10]).optional(),
+  distanceBetweenPcbs: z.number().refine(val => [0, 2, 5, 10].includes(val), {
+    message: "Distance must be 0, 2, 5, or 10"
+  }).optional(),
+  panelBorder: z.number().refine(val => [5, 7, 10].includes(val), {
+    message: "Panel border must be 5, 7, or 10"
+  }).optional(),
 
   // Materials & stack
-  material: z.enum(['FR4', 'MCPCB', 'RO4350B', 'RO4003C', 'RT5880', 'RT3003', 'RO4534', 'RO6002', 'FR4Black', 'combo'], { required_error: 'Please select material' }),
-  layers: z.enum([1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], { required_error: 'Please select layer count' }),
-  boardThicknessMm: z.enum([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2], { required_error: 'Please select board thickness' }),
-  surfaceFinish: z.enum(['HASL_SnPb', 'ImSn', 'ENIG', 'LeadFree', 'LeadFree_HASL', 'NoCopper', 'OnlyCopper'], { required_error: 'Please select surface finish' }),
+  material: z.enum(['FR4', 'MCPCB', 'RO4350B', 'RO4003C', 'RT5880', 'RT3003', 'RO4534', 'RO6002', 'FR4Black', 'combo'], { message: 'Please select material' }),
+  layers: z.number().refine(val => [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24].includes(val), {
+    message: "Invalid layer count"
+  }),
+  boardThicknessMm: z.number().refine(val => [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2].includes(val), {
+    message: "Invalid board thickness"
+  }),
+  surfaceFinish: z.enum(['HASL_SnPb', 'ImSn', 'ENIG', 'LeadFree', 'LeadFree_HASL', 'NoCopper', 'OnlyCopper'], { message: 'Please select surface finish' }),
   tgClass: z.enum(['Std', 'Middle', 'High']).optional(),
   goldAreaTopPct: z.number().min(0).max(30).optional(),
   goldAreaBottomPct: z.number().min(0).max(30).optional(),
 
   // Technology
-  blindBuriedVia: z.enum(['no', 'blind', 'buried', 'both'], { required_error: 'Please select via option' }),
-  finishCuThickness: z.enum([0.5, 1, 2, 3, 4], { required_error: 'Please select finish copper thickness' }),
-  innerCuThickness: z.enum([0, 0.5, 1, 2], { required_error: 'Please select inner copper thickness' }),
-  solderMaskTop: z.enum(['none', 'green', 'red', 'blue', 'black', 'white', 'yellow', 'clear', 'purple', 'orange'], { required_error: 'Please select top solder mask' }),
-  solderMaskBottom: z.enum(['none', 'green', 'red', 'blue', 'black', 'white', 'yellow', 'clear', 'purple', 'orange'], { required_error: 'Please select bottom solder mask' }),
-  legendTop: z.enum(['none', 'white', 'black'], { required_error: 'Please select top legend' }),
-  legendBottom: z.enum(['none', 'white', 'black'], { required_error: 'Please select bottom legend' }),
+  blindBuriedVia: z.enum(['no', 'blind', 'buried', 'both'], { message: 'Please select via option' }),
+  finishCuThickness: z.number().refine(val => [0.5, 1, 2, 3, 4].includes(val), {
+    message: "Invalid finish copper thickness"
+  }),
+  innerCuThickness: z.number().refine(val => [0, 0.5, 1, 2].includes(val), {
+    message: "Invalid inner copper thickness"
+  }),
+  solderMaskTop: z.enum(['none', 'green', 'red', 'blue', 'black', 'white', 'yellow', 'clear', 'purple', 'orange'], { message: 'Please select top solder mask' }),
+  solderMaskBottom: z.enum(['none', 'green', 'red', 'blue', 'black', 'white', 'yellow', 'clear', 'purple', 'orange'], { message: 'Please select bottom solder mask' }),
+  legendTop: z.enum(['none', 'white', 'black'], { message: 'Please select top legend' }),
+  legendBottom: z.enum(['none', 'white', 'black'], { message: 'Please select bottom legend' }),
   peelOff: z.enum(['no', 'bottom', 'top', 'both']).default('no'),
   counterSunk: z.enum(['no', 'pth', 'npth']).default('no'),
   impedanceControl: z.boolean().default(false),
@@ -78,8 +90,12 @@ export const pcbFabricationSchema = z.object({
   smtPlacementSide: z.enum(['top', 'bottom', 'both', 'none']).optional(),
   assemblySide: z.enum(['top', 'bottom', 'both']).optional(),
   stencilSide: z.enum(['top', 'bottom', 'both', 'none']).optional(),
-  pcbLeadTimeDays: z.enum([3, 5, 7, 10, 15, 20, 25]).optional(),
-  assemblyLeadTimeDays: z.enum([1, 3, 5, 7, 10, 15, 20, 25]).optional(),
+  pcbLeadTimeDays: z.number().refine(val => [3, 5, 7, 10, 15, 20, 25].includes(val), {
+    message: "Invalid PCB lead time"
+  }).optional(),
+  assemblyLeadTimeDays: z.number().refine(val => [1, 3, 5, 7, 10, 15, 20, 25].includes(val), {
+    message: "Invalid assembly lead time"
+  }).optional(),
   sourcingLeadTimeRange: z.enum(['5-7', '7-10', '10-14', '14-18']).optional(),
 
   // Files

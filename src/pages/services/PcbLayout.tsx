@@ -10,7 +10,6 @@ import {
   ShoppingCart, 
   PenTool,
   CheckCircle,
-  FileText,
   Calendar
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -49,7 +48,6 @@ const layoutSchema = z.object({
 
 type LayoutForm = z.infer<typeof layoutSchema>;
 
-const cadOptions = ['Altium Designer', 'KiCad', 'Cadence Allegro', 'Other'];
 const deliverableOptions = [
   'Gerber Files',
   'ODB++ Files',
@@ -67,7 +65,7 @@ export function PcbLayout() {
   const [estimatedPrice, setEstimatedPrice] = useState<number | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
-  const form = useForm<LayoutForm>({
+  const form = useForm({
     resolver: zodResolver(layoutSchema),
     defaultValues: {
       projectName: '',

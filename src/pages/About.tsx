@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { 
-  Users, 
   Award, 
   Globe, 
   Target, 

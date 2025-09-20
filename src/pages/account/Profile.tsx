@@ -94,7 +94,7 @@ export function Profile() {
     }
   };
 
-  const onPasswordSubmit = async (data: PasswordForm) => {
+  const onPasswordSubmit = async () => {
     setIsUpdatingPassword(true);
     try {
       // Simulate API call

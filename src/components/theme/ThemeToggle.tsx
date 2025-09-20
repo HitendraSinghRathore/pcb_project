@@ -9,7 +9,7 @@ import {
 import { useThemeStore } from '@/store/theme';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useThemeStore();
+  const { setTheme } = useThemeStore();
 
   return (
     <DropdownMenu>

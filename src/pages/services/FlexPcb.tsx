@@ -8,7 +8,6 @@ import {
   Upload, 
   Calculator, 
   ShoppingCart, 
-  FileText,
   CheckCircle,
   Layers
 } from 'lucide-react';
@@ -18,7 +17,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useCartStore } from '@/store/cart';
 import { useToast } from '@/hooks/use-toast';
@@ -57,7 +55,7 @@ export function FlexPcb() {
   const [estimatedPrice, setEstimatedPrice] = useState<number | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
-  const form = useForm<FlexForm>({
+  const form = useForm({
     resolver: zodResolver(flexSchema),
     defaultValues: {
       projectName: '',

@@ -58,7 +58,7 @@ export function PowerStencils() {
   const [estimatedPrice, setEstimatedPrice] = useState<number | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
-  const form = useForm<StencilForm>({
+  const form = useForm({
     resolver: zodResolver(stencilSchema),
     defaultValues: {
       projectName: '',
@@ -349,9 +349,9 @@ export function PowerStencils() {
                       <TabsContent value="specs" className="space-y-6">
                         <div className="space-y-6">
                           <div className="space-y-4">
-                            <Label>Global Reduction: {form.watch('globalReduction')}%</Label>
+                            <Label>Global Reduction: {form.watch('globalReduction') || 0}%</Label>
                             <Slider
-                              value={[form.watch('globalReduction')]}
+                              value={[form.watch('globalReduction') || 0]}
                               onValueChange={(value) => form.setValue('globalReduction', value[0])}
                               max={30}
                               step={1}
@@ -363,9 +363,9 @@ export function PowerStencils() {
                           </div>
 
                           <div className="space-y-4">
-                            <Label>Fine Pitch Reduction: {form.watch('finePitchReduction')}%</Label>
+                            <Label>Fine Pitch Reduction: {form.watch('finePitchReduction') || 0}%</Label>
                             <Slider
-                              value={[form.watch('finePitchReduction')]}
+                              value={[form.watch('finePitchReduction') || 0]}
                               onValueChange={(value) => form.setValue('finePitchReduction', value[0])}
                               max={30}
                               step={1}
@@ -472,7 +472,7 @@ export function PowerStencils() {
                           ₹{estimatedPrice.toLocaleString()}
                         </div>
                         <div className="text-sm text-muted-foreground">
-                          Total for {form.watch('quantity')} stencil{form.watch('quantity') > 1 ? 's' : ''}
+                          Total for {form.watch('quantity') || 1} stencil{(form.watch('quantity') || 1) > 1 ? 's' : ''}
                         </div>
                       </div>
                       

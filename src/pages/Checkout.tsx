@@ -7,19 +7,16 @@ import {
   Building, 
   Shield,
   ArrowLeft,
-  CheckCircle,
-  AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { useCartStore } from '@/store/cart';
 import { useAuthStore } from '@/store/auth';
 import { useToast } from '@/hooks/use-toast';
-import { razorpayService, RazorpayResponse } from '@/lib/razorpay';
+// import { razorpayService, RazorpayResponse } from '@/lib/razorpay';
 
 interface Address {
   id: string;
@@ -49,13 +46,12 @@ const mockAddresses: Address[] = [
 
 export function Checkout() {
   const navigate = useNavigate();
-  const { items, getTotal, clearCart } = useCartStore();
-  const { user, isAuthenticated } = useAuthStore();
+  const { items, getTotal } = useCartStore();
+  const { isAuthenticated } = useAuthStore();
   const { toast } = useToast();
   
   const [selectedAddress, setSelectedAddress] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<string>('');
-  const [isProcessing, setIsProcessing] = useState(false);
   const [orderNotes, setOrderNotes] = useState('');
 
   const subtotal = getTotal();
@@ -80,6 +76,44 @@ export function Checkout() {
     }
   }, [isAuthenticated, items.length, navigate]);
 
+  const handleRazorpayPayment = async () => {
+    if (!selectedAddress) {
+      toast({
+        title: 'Address Required',
+        description: 'Please select a delivery address.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    // Razorpay integration temporarily disabled
+    toast({
+      title: 'Payment Service Unavailable',
+      description: 'Payment processing is temporarily disabled. This is a demo version.',
+      variant: 'destructive',
+    });
+
+    // For demo purposes, simulate successful order placement
+    // setIsProcessing(true);
+    // setTimeout(() => {
+    //   clearCart();
+    //   toast({
+    //     title: 'Demo Order Placed!',
+    //     description: 'This is a demo. No actual payment was processed.',
+    //   });
+    //   navigate('/payment-success', {
+    //     state: {
+    //       paymentId: 'demo_payment_' + Date.now(),
+    //       orderId: 'demo_order_' + Date.now(),
+    //       amount: total,
+    //     },
+    //   });
+    //   setIsProcessing(false);
+    // }, 2000);
+  };
+
+  // Original Razorpay payment function (commented out)
+  /*
   const handleRazorpayPayment = async () => {
     if (!selectedAddress) {
       toast({
@@ -152,6 +186,7 @@ export function Checkout() {
       setIsProcessing(false);
     }
   };
+  */
 
   const selectedAddressData = mockAddresses.find(a => a.id === selectedAddress);
 
@@ -323,18 +358,12 @@ export function Checkout() {
 
                     <Button
                       onClick={handleRazorpayPayment}
-                      disabled={!selectedAddress || !paymentMethod || isProcessing}
+                      disabled={!selectedAddress || !paymentMethod}
                       className="w-full"
                       size="lg"
                     >
-                      {isProcessing ? (
-                        'Processing...'
-                      ) : (
-                        <>
-                          <Shield className="mr-2 h-4 w-4" />
-                          Pay ₹{total.toLocaleString()}
-                        </>
-                      )}
+                      <Shield className="mr-2 h-4 w-4" />
+                      Pay ₹{total.toLocaleString()}
                     </Button>
 
                     <div className="text-xs text-muted-foreground text-center">

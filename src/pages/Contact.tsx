@@ -95,7 +95,7 @@ export function Contact() {
     },
   });
 
-  const onSubmit = async (data: ContactForm) => {
+  const onSubmit = async () => {
     setIsSubmitting(true);
     try {
       // Simulate API call
@@ -324,7 +324,7 @@ export function Contact() {
               </div>
 
               <div className="space-y-4">
-                {supportOptions.map((option, index) => {
+                {supportOptions.map((option) => {
                   const IconComponent = option.icon;
                   return (
                     <Card key={option.title} className="border-0 bg-card hover:shadow-md transition-shadow">

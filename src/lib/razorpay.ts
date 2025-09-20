@@ -43,10 +43,11 @@ export class RazorpayService {
   private keyId: string;
 
   constructor() {
-    this.keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
-    if (!this.keyId) {
-      throw new Error('Razorpay key ID not found in environment variables');
-    }
+    this.keyId = import.meta.env.VITE_RAZORPAY_KEY_ID || 'dummy_key';
+    // Commented out for development - uncomment when Razorpay keys are available
+    // if (!this.keyId) {
+    //   throw new Error('Razorpay key ID not found in environment variables');
+    // }
   }
 
   // Load Razorpay script dynamically
@@ -152,4 +153,6 @@ export class RazorpayService {
   }
 }
 
-export const razorpayService = new RazorpayService();
+// Commented out for development - uncomment when Razorpay integration is needed
+// export const razorpayService = new RazorpayService();
+export const razorpayService = null;

@@ -51,7 +51,7 @@ export function CartSidebar() {
                   <Button asChild>
                     <Link 
                       to="/" 
-                      onClick={(e) => {
+                      onClick={() => {
                         toggleCart();
                         // Small delay to allow cart to close, then scroll to services
                         setTimeout(() => {

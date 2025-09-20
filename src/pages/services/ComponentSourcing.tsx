@@ -10,7 +10,6 @@ import {
   ShoppingCart, 
   Package,
   CheckCircle,
-  FileText,
   Download,
   Search
 } from 'lucide-react';
@@ -98,7 +97,7 @@ export function ComponentSourcing() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalEstimate, setTotalEstimate] = useState<number | null>(null);
 
-  const form = useForm<SourcingForm>({
+  const form = useForm({
     resolver: zodResolver(sourcingSchema),
     defaultValues: {
       projectName: '',

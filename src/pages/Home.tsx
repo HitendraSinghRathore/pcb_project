@@ -6,7 +6,6 @@ import {
   Calculator, 
   CheckCircle, 
   Star, 
-  Users,
   Globe,
   Award,
   Zap,
@@ -17,7 +16,6 @@ import {
   Layers,
   PenTool,
   Clock,
-  Shield,
   TrendingUp
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';

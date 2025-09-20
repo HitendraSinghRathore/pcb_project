@@ -1,5 +1,5 @@
-import React from 'react';
 import { useForm } from 'react-hook-form';
+import React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { pcbFabricationSchema, PcbFabricationFormData } from '@/schemas/pcb-fabrication.schema';
 import { motion } from 'framer-motion';
@@ -35,28 +35,33 @@ export function PcbFabricationForm({ defaultValues, readonly = false }: PcbFabri
   const [estimatedPrice, setEstimatedPrice] = React.useState<number | null>(null);
   const [isCalculating, setIsCalculating] = React.useState(false);
 
-  const form = useForm<PcbFabricationFormData>({
+  const form = useForm({
     resolver: zodResolver(pcbFabricationSchema),
+    mode: 'onChange',
     defaultValues: {
+      pcbName: '',
       requireAssembly: false,
-      dispatchUnit: 'single',
-      orderQuantityUnit: 'pcb',
-      material: 'FR4',
+      dispatchUnit: 'single' as const,
+      orderQuantityUnit: 'pcb' as const,
       layers: 2,
       boardThicknessMm: 1.6,
-      surfaceFinish: 'HASL_SnPb',
-      blindBuriedVia: 'no',
+      material: 'FR4' as const,
+      boardSizeXmm: 10,
+      boardSizeYmm: 10,
+      pcbQty: 1,
+      blindBuriedVia: 'no' as const,
+      surfaceFinish: 'HASL_SnPb' as const,
       finishCuThickness: 1,
       innerCuThickness: 0.5,
-      solderMaskTop: 'green',
-      solderMaskBottom: 'green',
-      legendTop: 'white',
-      legendBottom: 'white',
-      peelOff: 'no',
-      counterSunk: 'no',
+      solderMaskTop: 'green' as const,
+      solderMaskBottom: 'green' as const,
+      legendTop: 'white' as const,
+      legendBottom: 'white' as const,
+      peelOff: 'no' as const,
+      counterSunk: 'no' as const,
       impedanceControl: false,
       viaFill: false,
-      carbonContacts: 'no',
+      carbonContacts: 'no' as const,
       serialization: false,
       pcbPowerLogo: false,
       roundEdgePlating: false,
@@ -64,10 +69,11 @@ export function PcbFabricationForm({ defaultValues, readonly = false }: PcbFabri
       ulLogo: false,
       dateCode: false,
       microsectionReport: false,
-      qualityStandard: 'IPC-600A-CLASS-II',
+      qualityStandard: 'IPC-600A-CLASS-II' as const,
       dataApproval: false,
       etLogo: false,
       specialBuildUp: false,
+      gerberZip: undefined as any,
       ...defaultValues
     }
   });
