@@ -1,0 +1,29 @@
+name: pcb-project
+region: blr
+
+static_sites:
+  - name: web
+    github:
+      repo: HitendraSinghRathore/pcb_project
+      branch: main
+      deploy_on_push: true
+    
+    build_command: npm ci && npm run build
+    output_dir: dist
+    
+    # Environment variables 
+    envs:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_APP_NAME
+        value: "PCB Fabrication Services"
+      - key: VITE_APP_VERSION
+        value: "1.0.0"
+    
+    # Routes configuration for SPA
+    routes:
+      - path: /
+    
+    # SPA routing - serve index.html for all routes
+    error_document: index.html
+    catchall_document: index.html

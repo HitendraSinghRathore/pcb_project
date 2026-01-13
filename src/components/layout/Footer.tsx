@@ -86,7 +86,7 @@ export function Footer() {
               </div>
             </div>
             <div className="text-xs text-muted-foreground">
-              © 2025 Caelorium. All rights reserved.
+              © {new Date().getFullYear()} Caelorium. All rights reserved.
             </div>
           </div>
         </div>
